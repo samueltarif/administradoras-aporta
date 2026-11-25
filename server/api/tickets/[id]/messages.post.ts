@@ -9,6 +9,7 @@ export default defineEventHandler(async (event) => {
   const { data, error } = await db.from('ticket_messages')
     .insert({ ticket_id: id, author_id: access.userId, body }).select('id').single()
   if (error) dbFail(error)
+  await notifyTicket(event, { ticketId: id, kind: 'message', actor: { userId: access.userId, isStaff: Boolean(access.staffRole) }, text: body })
   setResponseStatus(event, 201)
   return data
 })

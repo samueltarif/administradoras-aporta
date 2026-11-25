@@ -14,10 +14,7 @@ async function upload(e: Event) {
   if (!file) return
   uploading.value = true
   try {
-    const fd = new FormData()
-    fd.append('file', file)
-    if (internal.value) fd.append('visibility', 'internal')
-    await api(`/api/tickets/${props.ticketId}/attachments`, { method: 'POST', body: fd })
+    await uploadTicketAttachment(props.ticketId, file, internal.value ? 'internal' : 'public')
     toast.success('Anexo enviado.')
     emit('changed')
   }
@@ -30,7 +27,7 @@ async function upload(e: Event) {
   <div class="space-y-3">
     <ul v-if="items.length" class="divide-y rounded-lg border">
       <li v-for="a in items" :key="a.id" class="flex items-center gap-3 px-3 py-2 text-sm">
-        <Icon :name="a.mime_type === 'application/pdf' ? 'lucide:file-text' : 'lucide:image'" class="size-4 text-brand-blue" />
+        <Icon :name="a.mime_type === 'application/pdf' ? 'lucide:file-text' : a.mime_type?.startsWith('video/') ? 'lucide:video' : 'lucide:image'" class="size-4 text-brand-blue" />
         <a :href="`/api/attachments/${a.id}`" target="_blank" rel="noopener" class="min-w-0 flex-1 truncate font-medium text-brand-blue hover:underline">{{ a.file_name }}</a>
         <Badge v-if="a.visibility === 'internal'" variant="warning">Interno</Badge>
         <span class="text-xs text-muted-foreground">{{ size(a.size_bytes) }}</span>
@@ -41,7 +38,7 @@ async function upload(e: Event) {
       <label class="inline-flex cursor-pointer items-center gap-2 rounded-md border bg-white px-3 py-2 text-sm font-medium hover:bg-accent" :class="uploading && 'pointer-events-none opacity-60'">
         <Icon :name="uploading ? 'lucide:loader-circle' : 'lucide:paperclip'" :class="uploading && 'animate-spin'" class="size-4" />
         {{ uploading ? 'Enviando…' : 'Anexar arquivo' }}
-        <input type="file" class="sr-only" accept="image/jpeg,image/png,image/webp,application/pdf" @change="upload">
+        <input type="file" class="sr-only" accept="image/jpeg,image/png,image/webp,application/pdf,video/mp4,video/quicktime,video/webm" @change="upload">
       </label>
       <label v-if="isStaff" class="flex items-center gap-2 text-xs text-muted-foreground">
         <input v-model="internal" type="checkbox" class="size-4"> Anexo interno (só equipe)

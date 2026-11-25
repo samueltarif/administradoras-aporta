@@ -50,7 +50,6 @@ async function runVerification() {
     
     // Check ticket list access
     await page.goto(`${BASE_URL}/portal/chamados`, { waitUntil: 'networkidle' })
-    const title = await page.title()
     const content = await page.innerText('body')
     const hasTickets = content.includes('Chamados') || content.includes('Protocolo') || content.includes('Nenhum chamado')
     

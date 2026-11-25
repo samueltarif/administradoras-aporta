@@ -20,8 +20,7 @@ async function submit() {
   try {
     const created = await api<{ id: string, number: number }>('/api/tickets', { method: 'POST', body: parsed.data })
     for (const file of files.value) {
-      const fd = new FormData(); fd.append('file', file)
-      await api(`/api/tickets/${created.id}/attachments`, { method: 'POST', body: fd }).catch(() => toast.warning(`Não foi possível anexar ${file.name}`))
+      await uploadTicketAttachment(created.id, file).catch(() => toast.warning(`Não foi possível anexar ${file.name}`))
     }
     toast.success(`Chamado #${created.number} aberto.`)
     await navigateTo(`${props.basePath}/${created.id}`)
@@ -58,8 +57,8 @@ async function submit() {
     <AppField id="description" label="Descrição" :error="errors.description" required class="sm:col-span-2">
       <Textarea id="description" v-model="form.description" rows="5" maxlength="4000" />
     </AppField>
-    <AppField id="files" label="Fotos ou documentos" hint="JPG, PNG, WEBP ou PDF, até 10 MB cada." class="sm:col-span-2">
-      <input id="files" type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf" class="block w-full text-sm" @change="files = Array.from(($event.target as HTMLInputElement).files ?? [])">
+    <AppField id="files" label="Fotos, vídeos ou documentos" hint="Fotos e PDF até 10 MB; vídeos (MP4, MOV, WEBM) até 100 MB." class="sm:col-span-2">
+      <input id="files" type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf,video/mp4,video/quicktime,video/webm" class="block w-full text-sm" @change="files = Array.from(($event.target as HTMLInputElement).files ?? [])">
     </AppField>
     <div class="flex justify-end gap-2 sm:col-span-2">
       <Button as-child variant="outline"><NuxtLink :to="cancelTo">Cancelar</NuxtLink></Button>

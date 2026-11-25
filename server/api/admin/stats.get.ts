@@ -16,7 +16,11 @@ export default defineEventHandler(async (event) => {
   const all = [customers, unclassified, companies, assignments, openTickets, emergencies, contracts, visits]
   const failed = all.find(r => r.error)
   if (failed?.error) dbFail(failed.error)
+  // Indicadores operacionais (função do banco, só equipe). Se falhar, o resto do painel continua funcionando.
+  const rpcDb = db as unknown as { rpc: (fn: string) => PromiseLike<{ data: unknown, error: unknown }> }
+  const ops = await rpcDb.rpc('admin_indicators')
   return {
+    operations: ops.error ? null : ops.data,
     customers: customers.count ?? 0,
     unclassified: unclassified.count ?? 0,
     managementCompanies: companies.count ?? 0,
