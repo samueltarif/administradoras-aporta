@@ -31,6 +31,7 @@ export default defineEventHandler(async (event) => {
   const { data, error } = await db.from('ticket_attachments').insert({
     ticket_id: id, uploaded_by: access.userId, object_path: body.key,
     file_name: safeFileName(body.file_name, ext), mime_type: body.mime_type, size_bytes: stored, visibility,
+    description: body.description || null, phase: body.phase,
   }).select('id, file_name').single()
   if (error) {
     await removeObject(event, body.key) // não deixa objeto órfão se o registro for negado

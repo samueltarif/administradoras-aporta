@@ -4,6 +4,7 @@ import { CATEGORY_LABEL } from '#shared/domain/labels'
 import TicketAttachments from './TicketAttachments.vue'
 import TicketComposer from './TicketComposer.vue'
 import TicketCustomerActions from './TicketCustomerActions.vue'
+import TicketServiceReports from './TicketServiceReports.vue'
 import TicketStaffPanel from './TicketStaffPanel.vue'
 import TicketStatusBadge from './TicketStatusBadge.vue'
 import TicketTimeline from './TicketTimeline.vue'
@@ -48,6 +49,13 @@ const fmt = (d: string | null) => (d ? new Date(d).toLocaleString('pt-BR', { dat
               <TicketComposer v-if="!isFinal" :ticket-id="t.id" mode="message" @sent="refresh()" />
             </CardContent>
           </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle class="flex items-center gap-2"><Icon name="lucide:clipboard-check" class="size-4" /> Relatório do técnico</CardTitle>
+              <CardDescription>Comprovação do atendimento: como estava, o que foi feito e o resultado.</CardDescription>
+            </CardHeader>
+            <CardContent><TicketServiceReports :ticket-id="t.id" :reports="data.reports" :names="data.names" :can-write="data.isStaff" @changed="refresh()" /></CardContent>
+          </Card>
           <Card v-if="data.isStaff">
             <CardHeader>
               <CardTitle class="flex items-center gap-2"><Icon name="lucide:lock" class="size-4" /> Notas internas</CardTitle>
@@ -75,7 +83,7 @@ const fmt = (d: string | null) => (d ? new Date(d).toLocaleString('pt-BR', { dat
           </Card>
           <Card>
             <CardHeader><CardTitle>Anexos</CardTitle></CardHeader>
-            <CardContent><TicketAttachments :ticket-id="t.id" :items="data.attachments" :is-staff="data.isStaff" :can-upload="!isFinal" @changed="refresh()" /></CardContent>
+            <CardContent><TicketAttachments :ticket-id="t.id" :items="data.attachments" :names="data.names" :is-staff="data.isStaff" :can-upload="!isFinal" @changed="refresh()" /></CardContent>
           </Card>
           <Card v-if="data.visits.length">
             <CardHeader><CardTitle>Visitas</CardTitle></CardHeader>
