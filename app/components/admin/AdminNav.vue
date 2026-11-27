@@ -12,7 +12,7 @@ const items = computed(() => [
   { to: '/admin/administradoras', label: 'Administradoras', icon: 'lucide:briefcase-business' },
   { to: '/admin/contratos', label: 'Contratos', icon: 'lucide:file-check-2' },
   ...(access.value?.staffRole === 'owner'
-    ? [{ to: '/admin/usuarios', label: 'Usuários', icon: 'lucide:users' }, { to: '/admin/auditoria', label: 'Auditoria', icon: 'lucide:scroll-text' }]
+    ? [{ to: '/admin/convites', label: 'Convites', icon: 'lucide:mail-plus' }, { to: '/admin/usuarios', label: 'Usuários', icon: 'lucide:users' }, { to: '/admin/auditoria', label: 'Auditoria', icon: 'lucide:scroll-text' }]
     : []),
 ])
 const isActive = (to: string, exact?: boolean) => exact ? route.path === to : route.path.startsWith(to)
