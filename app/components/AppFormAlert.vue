@@ -9,7 +9,7 @@ defineProps<{ tone?: 'error' | 'success' | 'info' }>()
     :class="{
       'border-red-200 bg-red-50 text-red-800': tone === 'error' || !tone,
       'border-emerald-200 bg-emerald-50 text-emerald-800': tone === 'success',
-      'border-blue-200 bg-blue-50 text-brand-blue': tone === 'info',
+      'border-blue-200 bg-blue-50 text-brand-navy': tone === 'info',
     }"
   >
     <Icon

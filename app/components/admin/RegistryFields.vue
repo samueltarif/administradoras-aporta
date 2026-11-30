@@ -34,7 +34,7 @@ defineProps<{ errors: Record<string, string>, withKind?: boolean, disabled?: boo
       <Textarea id="address_text" v-model="form.address_text" rows="2" maxlength="300" />
     </AppField>
     <label class="flex items-center gap-3 text-sm sm:col-span-2">
-      <input v-model="form.active" type="checkbox" class="size-4 accent-[var(--color-brand-blue)]">
+      <input v-model="form.active" type="checkbox" class="size-4 accent-[var(--color-brand-navy)]">
       Cadastro ativo
     </label>
   </fieldset>

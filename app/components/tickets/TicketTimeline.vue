@@ -17,7 +17,7 @@ const items = computed(() => [
 <template>
   <ol class="space-y-4" aria-label="Histórico do chamado">
     <li v-for="i in items" :key="i.key" class="flex gap-3">
-      <span class="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full" :class="i.kind === 'status' ? 'bg-accent text-brand-blue' : 'bg-red-50 text-brand-red'">
+      <span class="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full" :class="i.kind === 'status' ? 'bg-accent text-brand-navy' : 'bg-red-50 text-brand-red'">
         <Icon :name="i.kind === 'status' ? 'lucide:git-commit-horizontal' : 'lucide:message-square'" class="size-4" />
       </span>
       <div class="min-w-0 flex-1">

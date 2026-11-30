@@ -7,7 +7,7 @@ const signOut = useSignOut()
 <template>
   <Card>
     <CardHeader>
-      <CardTitle class="text-2xl text-brand-blue">
+      <CardTitle class="text-2xl text-brand-navy">
         Acesso ainda não liberado
       </CardTitle>
       <CardDescription>

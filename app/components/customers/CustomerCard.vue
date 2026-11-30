@@ -24,7 +24,7 @@ const href = computed(() => `/admin/clientes/${props.item.id}`)
 v-if="isCondo" src="/animation/condominio_3d_poster.webp" alt="" width="960" height="640" loading="lazy" decoding="async"
         class="size-full object-contain p-3 drop-shadow-sm transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none">
       <div v-else class="grid size-full place-items-center">
-        <span class="grid size-14 place-items-center rounded-2xl bg-white text-brand-blue shadow-sm ring-1 ring-border">
+        <span class="grid size-14 place-items-center rounded-2xl bg-white text-brand-navy shadow-sm ring-1 ring-border">
           <Icon :name="kindIcon[item.customer_kind]" class="size-7" />
         </span>
       </div>
@@ -62,7 +62,7 @@ v-if="isCondo" src="/animation/condominio_3d_poster.webp" alt="" width="960" hei
           <Badge v-if="contract" :variant="contract.tone">{{ contract.label }}</Badge>
         </div>
         <!-- Link "esticado": o card inteiro é clicável sem elementos interativos aninhados -->
-        <NuxtLink :to="href" class="shrink-0 text-sm font-medium text-brand-blue outline-none after:absolute after:inset-0 after:content-[''] hover:underline">
+        <NuxtLink :to="href" class="shrink-0 text-sm font-medium text-brand-navy outline-none after:absolute after:inset-0 after:content-[''] hover:underline">
           Abrir cadastro<span class="sr-only">: {{ item.trade_name }}</span>
         </NuxtLink>
       </div>

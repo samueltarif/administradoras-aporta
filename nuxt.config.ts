@@ -12,7 +12,7 @@ export default defineNuxtConfig({
   modules: ['@nuxtjs/supabase', '@nuxt/eslint', '@nuxt/icon', 'shadcn-nuxt', 'nuxt-security'],
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
-  css: ['@fontsource-variable/inter', 'vue-sonner/style.css', '~/assets/css/tailwind.css'],
+  css: ['@fontsource-variable/montserrat', 'vue-sonner/style.css', '~/assets/css/tailwind.css'],
   vite: { plugins: [tailwindcss()] },
 
   app: {

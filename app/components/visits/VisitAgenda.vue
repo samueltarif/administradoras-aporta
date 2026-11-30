@@ -51,7 +51,7 @@ async function setStatus(v: Visit, s: VisitStatus) {
             <div class="min-w-0 flex-1">
               <p class="text-sm font-medium">{{ v.title }}</p>
               <p class="text-xs text-muted-foreground">{{ v.customers?.trade_name }}
-                <NuxtLink v-if="v.tickets" :to="`${ticketBase}/${v.tickets.id}`" class="text-brand-blue hover:underline">· chamado #{{ v.tickets.number }}</NuxtLink></p>
+                <NuxtLink v-if="v.tickets" :to="`${ticketBase}/${v.tickets.id}`" class="text-brand-navy hover:underline">· chamado #{{ v.tickets.number }}</NuxtLink></p>
               <p v-if="v.result_summary" class="text-xs">{{ v.result_summary }}</p>
             </div>
             <NativeSelect v-if="props.staff" :model-value="v.status" class="w-40" aria-label="Situação da visita" @update:model-value="s => setStatus(v, s as VisitStatus)">

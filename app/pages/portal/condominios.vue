@@ -22,8 +22,8 @@ const { data, status } = useFetch<{ id: string, trade_name: string, customer_kin
           <Badge variant="muted">{{ CUSTOMER_KIND_LABEL[c.customer_kind] }}</Badge>
         </div>
         <div class="flex gap-3 text-sm">
-          <NuxtLink :to="`/portal/chamados?customer=${c.id}&status=all`" class="font-medium text-brand-blue hover:underline">Chamados</NuxtLink>
-          <NuxtLink :to="`/portal/chamados/novo`" class="font-medium text-brand-red hover:underline">Abrir chamado</NuxtLink>
+          <NuxtLink :to="`/portal/chamados?customer=${c.id}&status=all`" class="font-medium text-brand-navy hover:underline">Chamados</NuxtLink>
+          <NuxtLink :to="`/portal/chamados/novo`" class="font-medium text-brand-green hover:underline">Abrir chamado</NuxtLink>
         </div>
       </Card>
     </div>

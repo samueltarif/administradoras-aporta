@@ -53,7 +53,7 @@ async function submit() {
 <template>
   <Card>
     <CardHeader>
-      <CardTitle class="text-2xl text-brand-blue">
+      <CardTitle class="text-2xl text-brand-navy">
         Entrar no portal
       </CardTitle>
       <CardDescription>Use o e-mail cadastrado pela A Porta Móvel.</CardDescription>
@@ -84,7 +84,7 @@ async function submit() {
         <div class="space-y-2">
           <div class="flex items-center justify-between">
             <Label for="password">Senha</Label>
-            <NuxtLink to="/recuperar-senha" class="text-sm font-medium text-brand-blue hover:underline">
+            <NuxtLink to="/recuperar-senha" class="text-sm font-medium text-brand-navy hover:underline">
               Esqueci minha senha
             </NuxtLink>
           </div>

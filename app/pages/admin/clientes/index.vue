@@ -24,7 +24,7 @@ const views = [{ id: 'table', label: 'Tabela', icon: 'lucide:table-2' }, { id: '
           <button
 v-for="v in views" :key="v.id" type="button" :aria-pressed="view === v.id"
             class="inline-flex items-center gap-1.5 rounded px-3 py-1.5 text-sm font-medium transition-colors"
-            :class="view === v.id ? 'bg-brand-blue text-white' : 'text-muted-foreground hover:text-foreground'" @click="view = v.id">
+            :class="view === v.id ? 'bg-brand-navy text-white' : 'text-muted-foreground hover:text-foreground'" @click="view = v.id">
             <Icon :name="v.icon" class="size-4" />{{ v.label }}
           </button>
         </div>

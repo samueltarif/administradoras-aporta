@@ -25,7 +25,7 @@ const isActive = (to: string, exact?: boolean) => exact ? route.path === to : ro
       :key="item.to"
       :to="item.to"
       class="flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors"
-      :class="isActive(item.to, item.exact) ? 'bg-white text-brand-blue shadow-sm' : 'text-white/85 hover:bg-sidebar-accent hover:text-white'"
+      :class="isActive(item.to, item.exact) ? 'bg-white text-brand-navy shadow-sm' : 'text-white/85 hover:bg-sidebar-accent hover:text-white'"
       :aria-current="isActive(item.to, item.exact) ? 'page' : undefined"
       @click="$emit('navigate')"
     >

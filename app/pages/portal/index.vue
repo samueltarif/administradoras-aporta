@@ -23,14 +23,14 @@ const cards = computed(() => [
   <div class="space-y-6">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <h1 class="text-2xl font-semibold text-brand-blue">Olá, {{ access?.displayName ?? 'bem-vindo(a)' }}</h1>
+        <h1 class="text-2xl font-semibold text-brand-navy">Olá, {{ access?.displayName ?? 'bem-vindo(a)' }}</h1>
         <p class="text-sm text-muted-foreground">Acompanhe seus chamados, serviços e manutenções em um só lugar.</p>
       </div>
       <Button as-child size="lg"><NuxtLink to="/portal/chamados/novo"><Icon name="lucide:plus" /> Abrir chamado</NuxtLink></Button>
     </div>
     <div class="grid gap-4 sm:grid-cols-3">
       <Card v-for="c in cards" :key="c.label" class="gap-2 px-5 py-5">
-        <div class="flex items-center justify-between text-sm text-muted-foreground">{{ c.label }}<Icon :name="c.icon" class="size-5 text-brand-blue" /></div>
+        <div class="flex items-center justify-between text-sm text-muted-foreground">{{ c.label }}<Icon :name="c.icon" class="size-5 text-brand-navy" /></div>
         <Skeleton v-if="status === 'pending'" class="h-8 w-16" />
         <p v-else class="text-3xl font-semibold tabular-nums">{{ c.value ?? 0 }}</p>
       </Card>
@@ -39,7 +39,7 @@ const cards = computed(() => [
       <Card class="gap-0 py-0">
         <CardHeader class="flex items-center justify-between border-b py-4">
           <CardTitle>Atualizações recentes</CardTitle>
-          <NuxtLink to="/portal/chamados?status=all" class="text-sm font-medium text-brand-blue hover:underline">Ver todos</NuxtLink>
+          <NuxtLink to="/portal/chamados?status=all" class="text-sm font-medium text-brand-navy hover:underline">Ver todos</NuxtLink>
         </CardHeader>
         <AppEmptyState v-if="data && !data.recent.length" title="Nenhum chamado ainda" icon="lucide:wrench" />
         <ul v-else class="divide-y">

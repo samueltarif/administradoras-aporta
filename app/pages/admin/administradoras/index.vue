@@ -49,7 +49,7 @@ const { filters, q, page, data, loading, error } = useAdminList<Row>('/api/admin
         <TableBody>
           <TableRow v-for="row in data.items" :key="row.id" class="cursor-pointer" @click="navigateTo(`/admin/administradoras/${row.id}`)">
             <TableCell>
-              <NuxtLink :to="`/admin/administradoras/${row.id}`" class="font-medium text-brand-blue hover:underline" @click.stop>
+              <NuxtLink :to="`/admin/administradoras/${row.id}`" class="font-medium text-brand-navy hover:underline" @click.stop>
                 {{ row.trade_name }}
               </NuxtLink>
               <p v-if="row.legal_name" class="text-xs text-muted-foreground">{{ row.legal_name }}</p>

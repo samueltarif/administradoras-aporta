@@ -65,7 +65,7 @@ async function save() {
               </CardDescription>
             </CardHeader>
             <CardContent v-if="current?.management_companies">
-              <NuxtLink :to="`/admin/administradoras/${current.management_companies.id}`" class="font-medium text-brand-blue hover:underline">
+              <NuxtLink :to="`/admin/administradoras/${current.management_companies.id}`" class="font-medium text-brand-navy hover:underline">
                 {{ current.management_companies.trade_name }}
               </NuxtLink>
               <p class="mt-1 text-xs text-muted-foreground">Desde {{ fmt(current.effective_from) }} · origem {{ current.source_system }}</p>

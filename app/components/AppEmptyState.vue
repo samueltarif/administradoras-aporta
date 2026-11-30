@@ -4,7 +4,7 @@ defineProps<{ title: string, description?: string, icon?: string }>()
 
 <template>
   <div class="flex flex-col items-center gap-2 px-6 py-12 text-center">
-    <span class="grid size-12 place-items-center rounded-full bg-accent text-brand-blue">
+    <span class="grid size-12 place-items-center rounded-full bg-accent text-brand-navy">
       <Icon :name="icon ?? 'lucide:inbox'" class="size-6" />
     </span>
     <p class="font-medium">

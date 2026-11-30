@@ -49,7 +49,7 @@ async function submit() {
 <template>
   <Card>
     <CardHeader>
-      <CardTitle class="text-2xl text-brand-blue">
+      <CardTitle class="text-2xl text-brand-navy">
         {{ isInvite ? 'Crie sua senha' : 'Nova senha' }}
       </CardTitle>
       <CardDescription>Mínimo de 10 caracteres, com letras e números.</CardDescription>

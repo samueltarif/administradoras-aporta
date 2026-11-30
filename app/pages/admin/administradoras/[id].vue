@@ -56,7 +56,7 @@ async function save() {
           <AppEmptyState v-if="!data.customers.length" title="Nenhum cliente vinculado" icon="lucide:link-2-off" />
           <ul v-else class="divide-y">
             <li v-for="l in data.customers" :key="l.id" class="flex items-center justify-between gap-3 px-6 py-3">
-              <NuxtLink v-if="l.customers" :to="`/admin/clientes/${l.customers.id}`" class="font-medium text-brand-blue hover:underline">
+              <NuxtLink v-if="l.customers" :to="`/admin/clientes/${l.customers.id}`" class="font-medium text-brand-navy hover:underline">
                 {{ l.customers.trade_name }}
               </NuxtLink>
               <Badge v-if="l.customers" variant="muted">{{ CUSTOMER_KIND_LABEL[l.customers.customer_kind] }}</Badge>
@@ -64,7 +64,7 @@ async function save() {
           </ul>
           <p v-if="data.customersTotal > data.customers.length" class="border-t px-6 py-3 text-xs text-muted-foreground">
             Exibindo {{ data.customers.length }} de {{ data.customersTotal }}.
-            <NuxtLink :to="`/admin/clientes?management=${data.company.id}`" class="font-medium text-brand-blue hover:underline">Ver todos</NuxtLink>
+            <NuxtLink :to="`/admin/clientes?management=${data.company.id}`" class="font-medium text-brand-navy hover:underline">Ver todos</NuxtLink>
           </p>
         </Card>
       </div>

@@ -34,8 +34,8 @@ async function upload(e: Event) {
     <ul v-if="items.length" class="divide-y rounded-lg border">
       <li v-for="a in items" :key="a.id" class="space-y-1 px-3 py-2 text-sm">
         <div class="flex items-center gap-3">
-          <Icon :name="a.mime_type === 'application/pdf' ? 'lucide:file-text' : a.mime_type?.startsWith('video/') ? 'lucide:video' : 'lucide:image'" class="size-4 text-brand-blue" />
-          <a :href="`/api/attachments/${a.id}`" target="_blank" rel="noopener" class="min-w-0 flex-1 truncate font-medium text-brand-blue hover:underline">{{ a.file_name }}</a>
+          <Icon :name="a.mime_type === 'application/pdf' ? 'lucide:file-text' : a.mime_type?.startsWith('video/') ? 'lucide:video' : 'lucide:image'" class="size-4 text-brand-navy" />
+          <a :href="`/api/attachments/${a.id}`" target="_blank" rel="noopener" class="min-w-0 flex-1 truncate font-medium text-brand-navy hover:underline">{{ a.file_name }}</a>
           <Badge v-if="PHASE_LABEL[a.phase]" variant="info">{{ PHASE_LABEL[a.phase] }}</Badge>
           <Badge v-if="a.visibility === 'internal'" variant="warning">Interno</Badge>
           <span class="text-xs text-muted-foreground">{{ size(a.size_bytes) }}</span>

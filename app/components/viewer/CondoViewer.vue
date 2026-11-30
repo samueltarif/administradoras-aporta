@@ -20,7 +20,7 @@ const message = computed(() => ({
 })[state.value])
 const btn = computed(() => (props.tone === 'dark'
   ? 'bg-white/10 text-white ring-1 ring-white/25 hover:bg-white/20'
-  : 'bg-white/90 text-brand-blue ring-1 ring-border hover:bg-white'))
+  : 'bg-white/90 text-brand-navy ring-1 ring-border hover:bg-white'))
 </script>
 
 <template>

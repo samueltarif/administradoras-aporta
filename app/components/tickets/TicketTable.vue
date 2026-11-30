@@ -25,7 +25,7 @@ const fmt = (d: string) => new Date(d).toLocaleString('pt-BR', { dateStyle: 'sho
       <TableRow v-for="t in items" :key="t.id" class="cursor-pointer" @click="navigateTo(`${basePath}/${t.id}`)">
         <TableCell class="tabular-nums text-muted-foreground">#{{ t.number }}</TableCell>
         <TableCell>
-          <NuxtLink :to="`${basePath}/${t.id}`" class="font-medium text-brand-blue hover:underline" @click.stop>{{ t.title }}</NuxtLink>
+          <NuxtLink :to="`${basePath}/${t.id}`" class="font-medium text-brand-navy hover:underline" @click.stop>{{ t.title }}</NuxtLink>
           <p class="text-xs text-muted-foreground">{{ t.customers?.trade_name }}</p>
         </TableCell>
         <TableCell><TicketStatusBadge :status="t.status" /></TableCell>

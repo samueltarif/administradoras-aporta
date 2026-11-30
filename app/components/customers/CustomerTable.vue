@@ -21,7 +21,7 @@ const kindVariant = (k: CustomerListItem['customer_kind']) => (k === 'unclassifi
     <TableBody>
       <TableRow v-for="row in items" :key="row.id" class="cursor-pointer" @click="navigateTo(`/admin/clientes/${row.id}`)">
         <TableCell>
-          <NuxtLink :to="`/admin/clientes/${row.id}`" class="font-medium text-brand-blue hover:underline" @click.stop>{{ row.trade_name }}</NuxtLink>
+          <NuxtLink :to="`/admin/clientes/${row.id}`" class="font-medium text-brand-navy hover:underline" @click.stop>{{ row.trade_name }}</NuxtLink>
           <Badge v-if="!row.active" variant="muted" class="ml-2">Inativo</Badge>
           <p v-if="row.legal_name" class="text-xs text-muted-foreground">{{ row.legal_name }}</p>
         </TableCell>

@@ -72,7 +72,7 @@ const sections = computed(() => [
             <p class="text-sm text-muted-foreground">
               {{ card.label }}
             </p>
-            <Icon :name="card.icon" class="size-5" :class="card.tone === 'danger' ? 'text-brand-red' : 'text-brand-blue'" />
+            <Icon :name="card.icon" class="size-5" :class="card.tone === 'danger' ? 'text-brand-red' : 'text-brand-navy'" />
           </div>
           <Skeleton v-if="status === 'pending'" class="mt-3 h-8 w-20" />
           <p v-else class="mt-2 text-3xl font-semibold tabular-nums">

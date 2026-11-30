@@ -29,7 +29,7 @@ v-if="open" role="dialog" aria-label="Notificações"
       :class="inverted ? 'bottom-full left-0 mb-2' : 'right-0 mt-2'">
       <div class="flex items-center justify-between border-b px-4 py-2.5">
         <p class="text-sm font-semibold">Notificações</p>
-        <button v-if="data.unread" type="button" class="text-xs font-medium text-brand-blue hover:underline" @click="markAll">Marcar todas como lidas</button>
+        <button v-if="data.unread" type="button" class="text-xs font-medium text-brand-navy hover:underline" @click="markAll">Marcar todas como lidas</button>
       </div>
       <p v-if="!data.items.length" class="px-4 py-6 text-center text-sm text-muted-foreground">Nada por aqui.</p>
       <ul v-else class="max-h-96 divide-y overflow-y-auto">

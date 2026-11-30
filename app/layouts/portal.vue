@@ -25,7 +25,7 @@ const active = (to: string, exact?: boolean) => (exact ? route.path === to : rou
         <nav class="hidden flex-1 items-center gap-1 md:flex" aria-label="Portal">
           <NuxtLink
 v-for="i in nav" :key="i.to" :to="i.to" class="rounded-md px-3 py-2 text-sm font-medium"
-            :class="active(i.to, i.exact) ? 'bg-accent text-brand-blue' : 'text-muted-foreground hover:text-foreground'">{{ i.label }}</NuxtLink>
+            :class="active(i.to, i.exact) ? 'bg-accent text-brand-navy' : 'text-muted-foreground hover:text-foreground'">{{ i.label }}</NuxtLink>
         </nav>
         <div class="ml-auto flex items-center gap-1">
           <AppNotifications ticket-base="/portal/chamados" />
@@ -38,7 +38,7 @@ v-for="i in nav" :key="i.to" :to="i.to" class="rounded-md px-3 py-2 text-sm font
     <nav class="fixed inset-x-0 bottom-0 z-30 grid border-t bg-white md:hidden" :style="{ gridTemplateColumns: `repeat(${nav.length}, minmax(0, 1fr))` }" aria-label="Portal (móvel)">
       <NuxtLink
 v-for="i in nav" :key="i.to" :to="i.to" class="flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium"
-        :class="active(i.to, i.exact) ? 'text-brand-red' : 'text-muted-foreground'">
+        :class="active(i.to, i.exact) ? 'text-brand-green' : 'text-muted-foreground'">
         <Icon :name="i.icon" class="size-5" />{{ i.label }}
       </NuxtLink>
     </nav>

@@ -32,10 +32,10 @@ function layout(title: string, rows: [string, string][], note: string | undefine
     : ''
   return `<!doctype html><html lang="pt-BR"><body style="margin:0;background:#F1F5F9;font-family:Inter,Arial,sans-serif">`
     + `<div style="max-width:560px;margin:24px auto;background:#fff;border:1px solid #E2E8F0;border-radius:12px;overflow:hidden">`
-    + `<div style="background:#09357A;color:#fff;padding:16px 24px;font-size:16px;font-weight:600">A Porta Móvel · Portal</div>`
-    + `<div style="padding:24px"><h1 style="margin:0 0 16px;font-size:18px;color:#09357A">${esc(title)}</h1>`
+    + `<div style="background:#043164;color:#fff;padding:16px 24px;font-size:16px;font-weight:600">A Porta Móvel · Portal</div>`
+    + `<div style="padding:24px"><h1 style="margin:0 0 16px;font-size:18px;color:#043164">${esc(title)}</h1>`
     + `<table style="border-collapse:collapse">${items}</table>${noteHtml}`
-    + `<p style="margin:24px 0 0"><a href="${esc(url)}" style="display:inline-block;background:#B91C1C;color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-size:14px;font-weight:600">${esc(cta)}</a></p>`
+    + `<p style="margin:24px 0 0"><a href="${esc(url)}" style="display:inline-block;background:#057A31;color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-size:14px;font-weight:600">${esc(cta)}</a></p>`
     + `</div></div></body></html>`
 }
 

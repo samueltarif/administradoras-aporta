@@ -13,7 +13,7 @@ defineProps<{ title: string, description?: string, crumbs?: { label: string, to?
     </nav>
     <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h1 class="text-2xl font-semibold tracking-tight text-brand-blue">
+        <h1 class="text-2xl font-semibold tracking-tight text-brand-navy">
           {{ title }}
         </h1>
         <p v-if="description" class="mt-1 text-sm text-muted-foreground">

@@ -36,7 +36,7 @@ const tone = (s: ContractStatus) => (s === 'active' ? 'success' : s === 'suspend
       <TableBody>
         <TableRow v-for="c in data.items" :key="c.id" class="cursor-pointer" @click="navigateTo(`${basePath}/${c.id}`)">
           <TableCell>
-            <NuxtLink :to="`${basePath}/${c.id}`" class="font-medium text-brand-blue hover:underline" @click.stop>{{ c.title }}</NuxtLink>
+            <NuxtLink :to="`${basePath}/${c.id}`" class="font-medium text-brand-navy hover:underline" @click.stop>{{ c.title }}</NuxtLink>
             <p class="text-xs text-muted-foreground">{{ c.customers?.trade_name }}<template v-if="c.contract_number"> · {{ c.contract_number }}</template></p>
           </TableCell>
           <TableCell><Badge :variant="tone(c.status)">{{ CONTRACT_STATUS_LABEL[c.status] }}</Badge></TableCell>

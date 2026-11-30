@@ -103,7 +103,7 @@ async function sendBulk() {
       <ul v-else class="divide-y" :class="loading && 'opacity-60'">
         <li v-for="c in data.items" :key="c.id" class="p-3">
           <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
-            <button type="button" class="flex flex-1 items-center gap-2 text-left font-medium text-brand-blue" :aria-expanded="!!open[c.id]" @click="toggle(c.id)">
+            <button type="button" class="flex flex-1 items-center gap-2 text-left font-medium text-brand-navy" :aria-expanded="!!open[c.id]" @click="toggle(c.id)">
               <Icon :name="open[c.id] ? 'lucide:chevron-down' : 'lucide:chevron-right'" class="size-4" /> {{ c.trade_name }}
             </button>
             <Badge v-if="done[`m:${c.id}`]" variant="success">{{ done[`m:${c.id}`] }}</Badge>

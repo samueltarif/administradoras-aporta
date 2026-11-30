@@ -20,6 +20,7 @@
     "@aws-sdk/client-s3": "^3.1177.0",
     "@aws-sdk/s3-request-presigner": "^3.1177.0",
     "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/montserrat": "^5.3.0",
     "@lucide/vue": "^1.68.0",
     "@nuxt/icon": "^2.6.2",
     "@nuxtjs/supabase": "^2.1.0",

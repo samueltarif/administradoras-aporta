@@ -33,7 +33,7 @@ async function submit() {
 <template>
   <Card>
     <CardHeader>
-      <CardTitle class="text-2xl text-brand-blue">
+      <CardTitle class="text-2xl text-brand-navy">
         Recuperar senha
       </CardTitle>
       <CardDescription>Enviaremos um link para criar uma nova senha.</CardDescription>
@@ -56,7 +56,7 @@ async function submit() {
       </form>
     </CardContent>
     <CardFooter>
-      <NuxtLink to="/login" class="text-sm font-medium text-brand-blue hover:underline">
+      <NuxtLink to="/login" class="text-sm font-medium text-brand-navy hover:underline">
         ← Voltar para o login
       </NuxtLink>
     </CardFooter>
